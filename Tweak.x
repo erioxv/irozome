@@ -22,7 +22,25 @@ static UIFont *Rounded(UIFont *font) {
     return result;
 }
 
+// A light see-through color layer, for apps that ignore the accent color
+static void Wash(UIWindow *window) {
+    static char washKey;
+    if (window.windowLevel > UIWindowLevelNormal) return;
+    UIView *wash = objc_getAssociatedObject(window, &washKey);
+    if (!wash) {
+        wash = [[UIView alloc] initWithFrame:window.bounds];
+        wash.userInteractionEnabled = NO;
+        wash.autoresizingMask = UIViewAutoresizingFlexibleWidth | UIViewAutoresizingFlexibleHeight;
+        wash.layer.zPosition = 1000000;
+        [window addSubview:wash];
+        objc_setAssociatedObject(window, &washKey, wash, OBJC_ASSOCIATION_RETAIN_NONATOMIC);
+    }
+    wash.backgroundColor = [Accent() colorWithAlphaComponent:0.14];
+}
+
 static void Paint(UIWindow *window) {
+    Wash(window);
+    window.rootViewController.view.tintColor = Accent();
     window.tintColor = Accent();
     window.overrideUserInterfaceStyle = UIUserInterfaceStyleDark;
     [UISwitch appearance].onTintColor = Accent();
