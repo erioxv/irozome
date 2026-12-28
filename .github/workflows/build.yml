@@ -9,20 +9,25 @@ permissions:
 
 jobs:
   build:
-    runs-on: macos-latest
+    runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v5
 
       - name: Install tools
-        run: brew install ldid make
+        run: sudo apt-get update && sudo apt-get install -y fakeroot libxml2 rsync
 
-      - name: Install Theos
-        run: git clone --recursive --depth=1 --shallow-submodules https://github.com/theos/theos.git "$HOME/theos"
+      - name: Install Theos, toolchain and SDK
+        run: |
+          git clone --recursive --depth=1 --shallow-submodules https://github.com/theos/theos.git "$HOME/theos"
+          mkdir -p "$HOME/theos/toolchain"
+          curl -sL https://github.com/L1ghtmann/llvm-project/releases/latest/download/iOSToolchain-x86_64.tar.xz | tar -xJf - -C "$HOME/theos/toolchain/"
+          git clone --depth=1 --filter=blob:none --sparse https://github.com/theos/sdks.git /tmp/sdks
+          git -C /tmp/sdks sparse-checkout set iPhoneOS16.5.sdk
+          cp -R /tmp/sdks/iPhoneOS16.5.sdk "$HOME/theos/sdks/"
 
       - name: Build dylib
         run: |
           export THEOS="$HOME/theos"
-          export PATH="$(brew --prefix make)/libexec/gnubin:$PATH"
           make clean all FINALPACKAGE=1
           mkdir -p out
           cp "$(find .theos/obj -name Unstock.dylib | head -1)" out/
