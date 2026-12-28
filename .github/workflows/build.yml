@@ -1,0 +1,40 @@
+name: Build Unstock
+
+on:
+  workflow_dispatch:
+  push:
+
+permissions:
+  contents: write
+
+jobs:
+  build:
+    runs-on: macos-latest
+    steps:
+      - uses: actions/checkout@v5
+
+      - name: Install tools
+        run: brew install ldid make
+
+      - name: Install Theos
+        run: git clone --recursive --depth=1 --shallow-submodules https://github.com/theos/theos.git "$HOME/theos"
+
+      - name: Build dylib
+        run: |
+          export THEOS="$HOME/theos"
+          export PATH="$(brew --prefix make)/libexec/gnubin:$PATH"
+          make clean all FINALPACKAGE=1
+          mkdir -p out
+          cp "$(find .theos/obj -name Unstock.dylib | head -1)" out/
+
+      - uses: actions/upload-artifact@v6
+        with:
+          name: Unstock
+          path: out/Unstock.dylib
+          if-no-files-found: error
+
+      - name: Publish release
+        if: github.ref == 'refs/heads/main'
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: gh release create "v1.${{ github.run_number }}" out/Unstock.dylib --title "Unstock v1.${{ github.run_number }}" --notes "grab Unstock.dylib below 👇"
