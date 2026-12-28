@@ -1,35 +1,49 @@
-# unstock 🎨
+# Irozome 色染め
 
-make your LiveContainer apps look less stock. a tiny dylib tweak, no jailbreak.
+*"color dyeing"*. a tiny dylib tweak that dyes your LiveContainer apps. no jailbreak, no Mac.
 
-## what you get
+## colors
 
-| color | |
-|---|---|
-| sunset purple | the default |
-| sakura pink | |
-| matcha green | |
+| | color | |
+|---|---|---|
+| 1 | fuji 藤 | purple |
+| 2 | sakura 桜 | pink |
+| 3 | matcha 抹茶 | green |
+| 4 | sora 空 | sky blue |
+| 5 | momiji 紅葉 | maple red |
+| 6 | mikan 蜜柑 | orange |
+| 7 | yuzu 柚子 | yellow |
+| 8 | mizu 水 | aqua |
+| 9 | kuro 黒 | plain dark, no tint |
 
-plus a rounded font and forced dark mode.
+## tutorial
 
-**hold with three fingers** (about a second) to switch colors. you'll feel a tap.
+you need LiveContainer already set up.
 
-## how to apply
+1. download `Irozome.dylib` from [releases](https://github.com/erioxv/irozome/releases/latest)
+2. LiveContainer → **Tweaks**
+3. import it on the main screen (not in a folder) so every app gets it
+4. tap **Sign**
+5. force close LiveContainer and open any app
+6. **hold with three fingers** to switch colors. the name pops up at the top
 
-1. download `Unstock.dylib` from [releases](https://github.com/erioxv/unstock/releases/latest)
-2. open LiveContainer and go to **Tweaks**
-3. import the dylib in the **main** Tweaks screen, not inside a folder, so every app gets it
-4. tap **Sign** and wait for it to finish
-5. force close LiveContainer, open any app, done
+want it in one app only? put it in its own folder and pick that folder in the app's settings under **Tweak Folder**.
 
-only want it in one app? make a folder, put the dylib in there, then hold the app, **Settings**, **Tweak Folder**, pick it.
+## how it works
+
+- lays a light see-through color over the screen, so it shows even in apps that draw their own colors
+- sets the accent color where the app allows it
+- swaps the system font for the rounded one and forces dark mode
+- remembers your color for each app
+
+the screen tint also covers photos and videos. switch to **kuro** when you want true colors. some apps keep their blue buttons.
 
 ## if something breaks
 
-- **app crashes**: delete `Unstock.dylib` from Tweaks, open the app again
-- **code signature invalid**: tap **Sign** again. still broken? LiveContainer Settings, JIT-Less Mode Diagnose
-- **some stuff didn't change color**: close and reopen the app. games, web apps and apps with their own design may barely change
+- app crashes: delete `Irozome.dylib` from Tweaks
+- "code signature invalid": tap **Sign** again, or run JIT-Less Mode Diagnose in LiveContainer settings
 
-## credits
+## credits 💛
 
-made by erioxv, with Claude writing the code
+- **[erioxv](https://github.com/erioxv)**: idea, direction, colors and testing
+- **Claude** (by Anthropic): wrote the code
